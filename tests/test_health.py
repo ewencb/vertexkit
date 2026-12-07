@@ -73,7 +73,7 @@ class TestTempHP:
 
     def test_negative_is_error(self):
         with pytest.raises(ValueError):
-            Health(10, temp_hp =-1)
+            Health(10, temp_hp=-1)
 
     def test_start_with_temp(self):
         health = Health(10, temp_hp=5)

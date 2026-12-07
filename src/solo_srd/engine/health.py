@@ -11,7 +11,7 @@ class Health:
 
         if current_hp is None:
             current_hp = 0 if dead else max_hp
-        
+
         if not 0 <= current_hp <= max_hp:
             raise ValueError(
                 f"Current HP must be between 0 and {max_hp}, got {current_hp}"
