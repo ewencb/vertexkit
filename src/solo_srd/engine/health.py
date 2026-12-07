@@ -22,3 +22,11 @@ class Health:
             self.current = 0
         else:
             self.current -= amount
+
+    def heal(self, amount: int) -> None:
+        if amount < 0:
+            raise ValueError(f"Healing amount can't be negative, got {amount}")
+        if self.current + amount > self.maximum:
+            self.current = self.maximum
+        else:
+            self.current += amount
