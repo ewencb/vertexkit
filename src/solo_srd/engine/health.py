@@ -35,11 +35,22 @@ class Health:
     def take_damage(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Damage amount can't be negative, got {amount}")
-        self.current = max(0, self.current - amount)
+
+        absorbed = min(self.temporary, amount)
+        self.temporary -= absorbed
+        remaining = amount - absorbed
+
+        overflow = remaining - self.current
+        self.current = max(0, self.current - remaining)
+
+        if overflow >= self.maximum:
+            self._dead = True
 
     def heal(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Healing amount can't be negative, got {amount}")
+        if self._dead:
+            return
         self.current = min(self.maximum, self.current + amount)
 
     def gain_temporary(self, amount:int) -> None:
