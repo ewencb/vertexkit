@@ -37,7 +37,7 @@ class Health:
             raise ValueError(f"Damage amount can't be negative, got {amount}")
         if self._dead:
             return
-        
+
         absorbed = min(self.temporary, amount)
         self.temporary -= absorbed
         remaining = amount - absorbed
