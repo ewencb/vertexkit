@@ -18,15 +18,9 @@ class Health:
     def take_damage(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Damage amount can't be negative, got {amount}")
-        if self.current - amount < 0:
-            self.current = 0
-        else:
-            self.current -= amount
+        self.current = max(0, self.current - amount)
 
     def heal(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Healing amount can't be negative, got {amount}")
-        if self.current + amount > self.maximum:
-            self.current = self.maximum
-        else:
-            self.current += amount
+        self.current = min(self.maximum, self.current + amount)
