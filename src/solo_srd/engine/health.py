@@ -1,6 +1,6 @@
 class Health:
     def __init__(self, maximum: int, current: int | None = None, temporary: int
-                 = 0) -> None:
+                 = 0, is_dead: bool = False) -> None:
         if current is None:
             current = maximum
 
@@ -14,6 +14,7 @@ class Health:
         self.maximum = maximum     
         self.current = current
         self.temporary = temporary
+        self.is_dead = is_dead
 
     @property
     def is_down(self) -> bool:
@@ -33,5 +34,4 @@ class Health:
         if amount < 0:
             raise ValueError(f"Temporary HP gain can't be negative, got {amount}")
         self.temporary = max(self.temporary, amount)
-
 

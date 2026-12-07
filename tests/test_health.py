@@ -184,3 +184,11 @@ def test_down_even_with_temporary():
     health.take_damage(10)
     health.gain_temporary(5)
     assert health.is_down
+
+
+def test_healing_does_not_revive_dead():
+    health = Health(10, current=4)
+    health.take_damage(14)
+    health.heal(5)
+    assert health.is_dead
+    assert health.current == 0
