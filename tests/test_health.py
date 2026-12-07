@@ -72,13 +72,6 @@ def test_healing_stops_at_maximum():
     assert health.current == 10
 
 
-def test_healing_gets_you_up():
-    health = Health(10)
-    health.take_damage(10)
-    health.heal(1)
-    assert not health.is_down
-
-
 def test_negative_healing_is_an_error():
     with pytest.raises(ValueError):
         Health(10).heal(-3)
@@ -156,6 +149,13 @@ def test_is_down_at_zero():
 def test_not_down_above_zero():
     health = Health(10)
     health.take_damage(9)
+    assert not health.is_down
+
+
+def test_healing_gets_you_up():
+    health = Health(10)
+    health.take_damage(10)
+    health.heal(1)
     assert not health.is_down
 
 

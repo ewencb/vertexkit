@@ -15,6 +15,9 @@ class Health:
         self.current = current
         self.temporary = temporary
 
+        self.is_down = 1 if self.current == 0 else 0
+
+
     def take_damage(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Damage amount can't be negative, got {amount}")
@@ -24,3 +27,10 @@ class Health:
         if amount < 0:
             raise ValueError(f"Healing amount can't be negative, got {amount}")
         self.current = min(self.maximum, self.current + amount)
+
+    def gain_temporary(self, amount:int) -> None:
+        if amount < 0:
+            raise ValueError(f"Temporary HP gain can't be negative, got {amount}")
+        self.temporary = max(self.temporary, amount)
+
+
