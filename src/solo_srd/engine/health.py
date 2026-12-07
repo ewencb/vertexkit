@@ -1,32 +1,34 @@
 class Health:
     def __init__(
         self,
-        maximum: int,
-        current: int | None = None,
-        temporary: int = 0,
+        max_hp: int,
+        current_hp: int | None = None,
+        temp_hp: int = 0,
         dead: bool = False,
     ) -> None:
-        if current is None:
-            current = 0 if dead else maximum
-        if dead and current != 0:
-            raise ValueError("A dead creature must have 0 HP")
-        if maximum < 1:
-            raise ValueError(f"Maximum health must be positive, got {maximum}")
-        if not 0 <= current <= maximum:
-            raise ValueError(
-                f"Current health must be between 0 and {maximum}, got {current}"
-            )
-        if temporary < 0:
-            raise ValueError(f"Temporary HP can't be negative, got {temporary}")
+        if max_hp < 1:
+            raise ValueError(f"Maximum HP must be positive, got {max_hp}")
 
-        self.maximum = maximum
-        self.current = current
-        self.temporary = temporary
+        if current_hp is None:
+            current_hp = 0 if dead else max_hp
+        
+        if not 0 <= current_hp <= max_hp:
+            raise ValueError(
+                f"Current HP must be between 0 and {max_hp}, got {current_hp}"
+            )
+        if dead and current_hp != 0:
+            raise ValueError("A dead creature must have 0 HP")
+        if temp_hp < 0:
+            raise ValueError(f"Temporary HP can't be negative, got {temp_hp}")
+
+        self.max_hp = max_hp
+        self.current_hp = current_hp
+        self.temp_hp = temp_hp
         self._dead = dead
 
     @property
     def is_down(self) -> bool:
-        return self.current == 0
+        return self.current_hp == 0
 
     @property
     def is_dead(self) -> bool:
@@ -38,14 +40,14 @@ class Health:
         if self._dead:
             return
 
-        absorbed = min(self.temporary, amount)
-        self.temporary -= absorbed
+        absorbed = min(self.temp_hp, amount)
+        self.temp_hp -= absorbed
         remaining = amount - absorbed
 
-        overflow = remaining - self.current
-        self.current = max(0, self.current - remaining)
+        overflow = remaining - self.current_hp
+        self.current_hp = max(0, self.current_hp - remaining)
 
-        if overflow >= self.maximum:
+        if overflow >= self.max_hp:
             self._dead = True
 
     def heal(self, amount: int) -> None:
@@ -53,9 +55,9 @@ class Health:
             raise ValueError(f"Healing amount can't be negative, got {amount}")
         if self._dead:
             return
-        self.current = min(self.maximum, self.current + amount)
+        self.current_hp = min(self.max_hp, self.current_hp + amount)
 
-    def gain_temporary(self, amount: int) -> None:
+    def gain_temp_hp(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Temporary HP gain can't be negative, got {amount}")
-        self.temporary = max(self.temporary, amount)
+        self.temp_hp = max(self.temp_hp, amount)
