@@ -1,8 +1,16 @@
 class Health:
-    def __init__(self, maximum: int, current: int | None = None, temporary: int
-                 = 0, is_dead: bool = False) -> None:
+    def __init__(
+            self,
+            maximum: int,
+            current: int | None = None,
+            temporary: int = 0,
+            dead: bool = False
+    ) -> None:
         if current is None:
-            current = maximum
+            current = 0 if dead else maximum
+
+        if dead and current != 0:
+            raise ValueError("A dead creature must have 0 HP")
 
         if maximum < 1:
             raise ValueError(f"Maximum health must be positive, got {maximum}")
@@ -14,11 +22,15 @@ class Health:
         self.maximum = maximum     
         self.current = current
         self.temporary = temporary
-        self.is_dead = is_dead
+        self._dead = dead
 
     @property
     def is_down(self) -> bool:
         return self.current == 0
+
+    @property
+    def is_dead(self) -> bool:
+        return self._dead
 
     def take_damage(self, amount: int) -> None:
         if amount < 0:
