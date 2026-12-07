@@ -1,25 +1,25 @@
 class Health:
     def __init__(
-            self,
-            maximum: int,
-            current: int | None = None,
-            temporary: int = 0,
-            dead: bool = False
+        self,
+        maximum: int,
+        current: int | None = None,
+        temporary: int = 0,
+        dead: bool = False,
     ) -> None:
         if current is None:
             current = 0 if dead else maximum
-
         if dead and current != 0:
             raise ValueError("A dead creature must have 0 HP")
-
         if maximum < 1:
             raise ValueError(f"Maximum health must be positive, got {maximum}")
         if not 0 <= current <= maximum:
-            raise ValueError(f"Current health must be between 0 and {maximum}, got {current}")
+            raise ValueError(
+                f"Current health must be between 0 and {maximum}, got {current}"
+            )
         if temporary < 0:
             raise ValueError(f"Temporary HP can't be negative, got {temporary}")
-        
-        self.maximum = maximum     
+
+        self.maximum = maximum
         self.current = current
         self.temporary = temporary
         self._dead = dead
@@ -35,7 +35,9 @@ class Health:
     def take_damage(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Damage amount can't be negative, got {amount}")
-
+        if self._dead:
+            return
+        
         absorbed = min(self.temporary, amount)
         self.temporary -= absorbed
         remaining = amount - absorbed
@@ -53,8 +55,7 @@ class Health:
             return
         self.current = min(self.maximum, self.current + amount)
 
-    def gain_temporary(self, amount:int) -> None:
+    def gain_temporary(self, amount: int) -> None:
         if amount < 0:
             raise ValueError(f"Temporary HP gain can't be negative, got {amount}")
         self.temporary = max(self.temporary, amount)
-

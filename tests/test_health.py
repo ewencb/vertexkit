@@ -4,6 +4,7 @@ from solo_srd.engine.health import Health
 
 # Starting State
 
+
 def test_starts_at_maximum_by_default():
     health = Health(10)
     assert health.current == 10
@@ -33,6 +34,7 @@ def test_maximum_must_be_positive():
 
 # Damage
 
+
 def test_damage_reduces_hp():
     health = Health(10)
     health.take_damage(3)
@@ -58,6 +60,7 @@ def test_zero_damage_changes_nothing():
 
 # Healing
 
+
 def test_healing_restores_hp():
     health = Health(10)
     health.take_damage(6)
@@ -78,6 +81,7 @@ def test_negative_healing_is_an_error():
 
 
 # Temporary HP
+
 
 def test_starts_with_no_temp_by_default():
     health = Health(10)
@@ -127,13 +131,14 @@ def test_temporary_does_not_stack():
 def test_healing_does_not_restore_temporary():
     health = Health(10)
     health.gain_temporary(5)
-    health.take_damage(8)   # temp 0, current 7
+    health.take_damage(8)  # temp 0, current 7
     health.heal(5)
     assert health.current == 10
     assert health.temporary == 0
 
 
 # Down & Dead
+
 
 def test_can_start_down():
     health = Health(10, current=0)
@@ -174,7 +179,7 @@ def test_leftover_damage_below_max_does_not_kill():
 
 def test_temporary_absorbs_before_massive_damage():
     health = Health(10, current=4, temporary=5)
-    health.take_damage(14)         # 5 to temp, 9 left over to HP
+    health.take_damage(14)  # 5 to temp, 9 left over to HP
     assert health.is_down
     assert not health.is_dead
 

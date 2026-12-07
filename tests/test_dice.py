@@ -26,9 +26,9 @@ def test_3d6_stays_in_range():
 
 def test_zero_sides_is_an_error():
     with pytest.raises(ValueError):
-        Dice().roll(1,0)
+        Dice().roll(1, 0)
 
 
 def test_zero_dice_is_an_error():
     with pytest.raises(ValueError):
-        Dice().roll(0,6)
+        Dice().roll(0, 6)
