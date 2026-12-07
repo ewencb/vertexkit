@@ -15,8 +15,9 @@ class Health:
         self.current = current
         self.temporary = temporary
 
-        self.is_down = 1 if self.current == 0 else 0
-
+    @property
+    def is_down(self) -> bool:
+        return self.current == 0
 
     def take_damage(self, amount: int) -> None:
         if amount < 0:
