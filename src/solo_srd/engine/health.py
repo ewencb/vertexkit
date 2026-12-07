@@ -15,3 +15,10 @@ class Health:
         self.current = current
         self.temporary = temporary
 
+    def take_damage(self, amount: int) -> None:
+        if amount < 0:
+            raise ValueError(f"Damage amount can't be negative, got {amount}")
+        if self.current - amount < 0:
+            self.current = 0
+        else:
+            self.current -= amount
