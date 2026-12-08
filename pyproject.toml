@@ -6,6 +6,8 @@ readme = "README.md"
 authors = [{ name = "Christopher Ewen", email = "me@cewen.io" }]
 requires-python = ">=3.13"
 dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
 
 [project.scripts]
 
