@@ -1,0 +1,36 @@
+from dataclasses import dataclass
+
+from solo_srd.engine.rolls import Part, total
+
+
+@dataclass(frozen=True)
+class RollEvent:
+    actor: str
+    label: str
+    parts: tuple[Part, ...]
+    target_number: int | None = None
+    success: bool | None = None
+
+    @property
+    def total(self) -> int:
+        return total(self.parts)
+
+
+@dataclass(frozen=True)
+class DamageEvent:
+    target: str
+    amount: int
+    hp_left: int
+
+
+@dataclass(frozen=True)
+class DownEvent:
+    name: str
+
+
+@dataclass(frozen=True)
+class TextEvent:
+    text: str
+
+
+GameEvent = RollEvent | DamageEvent | DownEvent | TextEvent
