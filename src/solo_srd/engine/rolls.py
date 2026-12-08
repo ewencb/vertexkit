@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 
@@ -7,5 +8,5 @@ class Part:
     value: int
 
 
-def total(parts: list[Part]) -> int:
+def total(parts: Sequence[Part]) -> int:
     return sum(p.value for p in parts)
