@@ -21,6 +21,7 @@ class CheckEvent:
     parts: tuple[Part, ...]
     target_number: int
     success: bool
+    critical: bool = False
 
     @property
     def total(self) -> int:

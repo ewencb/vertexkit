@@ -34,6 +34,7 @@ class AttackAction:
                 parts=attack_parts,
                 target_number=target.ac,
                 success=hit,
+                critical=crit
             )
         )
         if not hit:
@@ -42,7 +43,7 @@ class AttackAction:
         count = self.attack.die_count * (2 if crit else 1)
         faces = dice.roll(count, self.attack.die)
         damage_parts = (
-            Part(f"{count}d{self.attack.die.value}", sum(faces)),
+            Part(f"{count}d{self.attack.die.value}", sum(faces), faces),
             Part("Damage bonus", self.attack.damage_bonus),
         )
         damage = max(0, total(damage_parts))

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 class Part:
     label: str
     value: int
+    faces: tuple[int, ...] = ()
 
 
 def total(parts: Sequence[Part]) -> int:
