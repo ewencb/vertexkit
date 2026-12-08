@@ -1,11 +1,7 @@
-from typing import TypeVar
-
 from vertexkit.engine.creature import Attack, Creature, FixedStats
 from vertexkit.engine.dice import Dice, Die
 
 DAGGER = Attack("Dagger", attack_bonus=4, die_count=1, die=Die.D4, damage_bonus=2)
-
-T = TypeVar("T")
 
 
 def make_goblin(
@@ -17,7 +13,7 @@ def make_goblin(
     return Creature(name="Goblin", stats=stats, current_hp=current_hp)
 
 
-def first(events: list, kind: type[T]) -> T:
+def first[T](events: list, kind: type[T]) -> T:
     return next(e for e in events if isinstance(e, kind))
 
 
