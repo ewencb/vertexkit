@@ -1,4 +1,4 @@
-from solo_srd.engine.rolls import Part, total
+from vertexkit.engine.rolls import Part, total
 
 
 def test_total_adds_parts():

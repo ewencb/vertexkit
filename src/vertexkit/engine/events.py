@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from solo_srd.engine.rolls import Part, total
+from vertexkit.engine.rolls import Part, total
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,7 @@
 import pytest
 
-from solo_srd.engine.creature import Attack, Creature, FixedStats
-from solo_srd.engine.dice import Die
+from vertexkit.engine.creature import Attack, Creature, FixedStats
+from vertexkit.engine.dice import Die
 
 DAGGER = Attack("Dagger", attack_bonus=4, die_count=1, die=Die.D4, damage_bonus=2)
 

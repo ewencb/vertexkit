@@ -1,6 +1,6 @@
 import pytest
 
-from solo_srd.engine.dice import Dice, Die
+from vertexkit.engine.dice import Dice, Die
 
 
 def test_d20_stays_in_range():

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from solo_srd.engine.dice import Die
-from solo_srd.engine.health import Health
+from vertexkit.engine.dice import Die
+from vertexkit.engine.health import Health
 
 
 @dataclass(frozen=True)

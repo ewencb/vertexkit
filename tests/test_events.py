@@ -1,9 +1,9 @@
 from dataclasses import FrozenInstanceError
 
 import pytest
-from solo_srd.engine.events import DamageEvent, DownEvent, RollEvent, TextEvent
+from vertexkit.engine.events import DamageEvent, DownEvent, RollEvent, TextEvent
 
-from solo_srd.engine.rolls import Part
+from vertexkit.engine.rolls import Part
 
 
 class TestRollEvent:
