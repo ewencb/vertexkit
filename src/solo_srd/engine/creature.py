@@ -34,10 +34,12 @@ class FixedStats:
 
 
 class Creature:
-    def __init__(self, name: str, stats: FixedStats) -> None:
+    def __init__(
+        self, name: str, stats: FixedStats, current_hp: int | None = None
+    ) -> None:
         self.name = name
         self.stats = stats
-        self.health = Health(stats.max_hp)
+        self.health = Health(stats.max_hp, current_hp=current_hp)
 
     @property
     def ac(self) -> int:
