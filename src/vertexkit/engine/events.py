@@ -13,6 +13,7 @@ class RollEvent:
     def total(self) -> int:
         return total(self.parts)
 
+
 @dataclass(frozen=True)
 class CheckEvent:
     actor: str
@@ -24,6 +25,7 @@ class CheckEvent:
     @property
     def total(self) -> int:
         return total(self.parts)
+
 
 @dataclass(frozen=True)
 class DamageEvent:
