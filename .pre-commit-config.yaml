@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: checks
+        name: ruff, pyright, pytest
+        entry: bash -c 'uv run ruff check && uv run ruff format --check && uv run pyright && uv run pytest -q'
+        language: system
+        pass_filenames: false
