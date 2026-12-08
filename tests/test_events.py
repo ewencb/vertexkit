@@ -1,8 +1,8 @@
 from dataclasses import FrozenInstanceError
 
 import pytest
-from vertexkit.engine.events import DamageEvent, DownEvent, RollEvent, TextEvent
 
+from vertexkit.engine.events import DamageEvent, DownEvent, RollEvent, TextEvent
 from vertexkit.engine.rolls import Part
 
 

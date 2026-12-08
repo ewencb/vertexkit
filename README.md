@@ -3,6 +3,8 @@
 A d20 rules engine in Python, built on the System Reference Document (SRD
 5.2.1).
 
+![CI](https://github.com/ewencb/vertexkit/actions/workflows/ci.yml/badge.svg)
+
 ## Requirements
 
 - Python 3.13+
