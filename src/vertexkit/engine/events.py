@@ -8,8 +8,20 @@ class RollEvent:
     actor: str
     label: str
     parts: tuple[Part, ...]
-    target_number: int | None = None
-    success: bool | None = None
+
+    @property
+    def total(self) -> int:
+        return total(self.parts)
+
+
+@dataclass(frozen=True)
+class CheckEvent:
+    actor: str
+    label: str
+    parts: tuple[Part, ...]
+    target_number: int
+    success: bool
+    critical: bool = False
 
     @property
     def total(self) -> int:
@@ -33,4 +45,4 @@ class TextEvent:
     text: str
 
 
-GameEvent = RollEvent | DamageEvent | DownEvent | TextEvent
+GameEvent = RollEvent | CheckEvent | DamageEvent | DownEvent | TextEvent
