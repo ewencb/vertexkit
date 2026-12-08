@@ -42,4 +42,4 @@ class TextEvent:
     text: str
 
 
-GameEvent = RollEvent | DamageEvent | DownEvent | TextEvent
+GameEvent = RollEvent | CheckEvent | DamageEvent | DownEvent | TextEvent
