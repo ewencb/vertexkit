@@ -7,7 +7,7 @@ from vertexkit.engine.events import (
     GameEvent,
     RollEvent,
 )
-from vertexkit.engine.rolls import Part, total
+from vertexkit.engine.rolls import Part, roll_part, total
 
 
 class AttackAction:
@@ -17,49 +17,43 @@ class AttackAction:
     def execute(
         self, attacker: Creature, target: Creature, dice: Dice
     ) -> list[GameEvent]:
-        events: list[GameEvent] = []
+        check = self._roll_to_hit(attacker, target, dice)
+        if not check.success:
+            return [check]
 
-        (d20,) = dice.roll(1, Die.D20)
-        attack_parts = (
-            Part("d20", d20),
-            Part("Attack bonus", self.attack.attack_bonus),
-        )
-        crit = d20 == 20
-        hit = crit or (d20 != 1 and total(attack_parts) >= target.ac)
+        damage = self._roll_damage(attacker, dice, crit=check.critical)
+        amount = max(0, damage.total)
+        target.take_damage(amount)
 
-        events.append(
-            CheckEvent(
-                actor=attacker.name,
-                label=f"{self.attack.name} attack",
-                parts=attack_parts,
-                target_number=target.ac,
-                success=hit,
-                critical=crit
-            )
-        )
-        if not hit:
-            return events
-
-        count = self.attack.die_count * (2 if crit else 1)
-        faces = dice.roll(count, self.attack.die)
-        damage_parts = (
-            Part(f"{count}d{self.attack.die.value}", sum(faces), faces),
-            Part("Damage bonus", self.attack.damage_bonus),
-        )
-        damage = max(0, total(damage_parts))
-
-        events.append(
-            RollEvent(
-                actor=attacker.name,
-                label=f"{self.attack.name} damage",
-                parts=damage_parts,
-            )
-        )
-
-        target.take_damage(damage)
-        events.append(DamageEvent(target.name, damage, target.health.current_hp))
-
+        events: list[GameEvent] = [
+            check,
+            damage,
+            DamageEvent(target.name, amount, target.health.current_hp),
+        ]
         if target.is_down:
             events.append(DownEvent(target.name))
-
         return events
+
+    def _roll_to_hit(
+        self, attacker: Creature, target: Creature, dice: Dice
+    ) -> CheckEvent:
+        d20 = roll_part(dice, 1, Die.D20)
+        parts = (d20, Part("Attack bonus", self.attack.attack_bonus))
+        crit = d20.value == 20
+        hit = crit or (d20.value != 1 and total(parts) >= target.ac)
+        return CheckEvent(
+            actor=attacker.name,
+            label=f"{self.attack.name} attack",
+            parts=parts,
+            target_number=target.ac,
+            success=hit,
+            critical=crit,
+        )
+
+    def _roll_damage(self, attacker: Creature, dice: Dice, crit: bool) -> RollEvent:
+        count = self.attack.die_count * (2 if crit else 1)
+        parts = (
+            roll_part(dice, count, self.attack.die),
+            Part("Damage bonus", self.attack.damage_bonus),
+        )
+        return RollEvent(attacker.name, f"{self.attack.name} damage", parts)
