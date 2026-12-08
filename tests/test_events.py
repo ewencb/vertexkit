@@ -23,11 +23,15 @@ class TestCheckEvent:
         )
         assert event.total == 18
 
+
 class TestRollEvent:
     def test_total_adds_parts(self):
-        
-        event = RollEvent("Goblin", "Initiative", parts=(Part("d20", 6), Part("Initiative bonus", 4)))
+
+        event = RollEvent(
+            "Goblin", "Initiative", parts=(Part("d20", 6), Part("Initiative bonus", 4))
+        )
         assert event.total == 10
+
 
 class TestEventsAreValues:
     def test_equal_when_fields_match(self):
