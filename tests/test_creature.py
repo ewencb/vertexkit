@@ -1,14 +1,8 @@
 import pytest
+from helpers import DAGGER, make_goblin
 
-from vertexkit.engine.creature import Attack, Creature, FixedStats
+from vertexkit.engine.creature import Attack, FixedStats
 from vertexkit.engine.dice import Die
-
-DAGGER = Attack("Dagger", attack_bonus=4, die_count=1, die=Die.D4, damage_bonus=2)
-
-
-def make_goblin(max_hp: int = 7, current_hp: int | None = None) -> Creature:
-    stats = FixedStats(max_hp=max_hp, ac=12, initiative_bonus=2, attacks=(DAGGER,))
-    return Creature(name="Goblin", stats=stats, current_hp=current_hp)
 
 
 class TestStartingState:
