@@ -2,9 +2,9 @@ import argparse
 from typing import assert_never
 
 from vertexkit.engine.actions import Attack, AttackAction
+from vertexkit.engine.combat import Combat
 from vertexkit.engine.creature import CreatureID, FixedStats
 from vertexkit.engine.dice import Dice, Die
-from vertexkit.engine.encounter import Encounter
 from vertexkit.engine.events import (
     CheckEvent,
     DamageEvent,
@@ -19,31 +19,31 @@ DAGGER = Attack("Dagger", attack_bonus=4, die_count=1, die=Die.D4, damage_bonus=
 GOBLIN_STATS = FixedStats(max_hp=7, ac=12, initiative_bonus=2, attacks=(DAGGER,))
 
 
-def name(encounter: Encounter, creature: CreatureID) -> str:
-    return f"{encounter.creatures[creature].name} {creature.value}"
+def name(combat: Combat, creature: CreatureID) -> str:
+    return f"{combat.creatures[creature].name} {creature.value}"
 
 
-def render(event: GameEvent, encounter: Encounter) -> str:
+def render(event: GameEvent, combat: Combat) -> str:
     match event:
         case CheckEvent():
             result = "hits" if event.success else "misses"
             if event.critical:
                 result = "CRITICAL HIT"
             return (
-                f"{name(encounter, event.actor)}: {event.label} "
+                f"{name(combat, event.actor)}: {event.label} "
                 f"{event.total} vs AC {event.target_number} — {result}"
             )
         case RollEvent():
-            return f"{name(encounter, event.actor)}: {event.label} {event.total}"
+            return f"{name(combat, event.actor)}: {event.label} {event.total}"
         case DamageEvent():
             return (
-                f"{name(encounter, event.target)} takes {event.amount} damage "
+                f"{name(combat, event.target)} takes {event.amount} damage "
                 f"({event.hp_left} HP left)"
             )
         case DownEvent():
-            return f"{name(encounter, event.creature)} falls!"
+            return f"{name(combat, event.creature)} falls!"
         case DeathEvent():
-            return f"{name(encounter, event.creature)} dies."
+            return f"{name(combat, event.creature)} dies."
         case TextEvent():
             return event.text
         case _:
@@ -56,17 +56,17 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     dice = Dice(args.seed)
-    encounter = Encounter()
-    a = encounter.add("Goblin", GOBLIN_STATS)
-    b = encounter.add("Goblin", GOBLIN_STATS)
+    combat = Combat()
+    a = combat.add("Goblin", GOBLIN_STATS)
+    b = combat.add("Goblin", GOBLIN_STATS)
 
     attacker, target = a, b
     while True:
         action = AttackAction(attacker.stats.attacks[0])
         for event in action.execute(attacker, target, dice):
-            print(render(event, encounter))
+            print(render(event, combat))
         if target.is_down:
             break
         attacker, target = target, attacker
 
-    print(f"{name(encounter, attacker.id)} wins!")
+    print(f"{name(combat, attacker.id)} wins!")
