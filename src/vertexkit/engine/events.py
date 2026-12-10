@@ -1,11 +1,12 @@
 from dataclasses import dataclass
 
+from vertexkit.engine.creature import CreatureID
 from vertexkit.engine.rolls import Part, total
 
 
 @dataclass(frozen=True)
 class RollEvent:
-    actor: str
+    actor: CreatureID
     label: str
     parts: tuple[Part, ...]
 
@@ -16,7 +17,7 @@ class RollEvent:
 
 @dataclass(frozen=True)
 class CheckEvent:
-    actor: str
+    actor: CreatureID
     label: str
     parts: tuple[Part, ...]
     target_number: int
@@ -30,14 +31,19 @@ class CheckEvent:
 
 @dataclass(frozen=True)
 class DamageEvent:
-    target: str
+    target: CreatureID
     amount: int
     hp_left: int
 
 
 @dataclass(frozen=True)
 class DownEvent:
-    name: str
+    creature: CreatureID
+
+
+@dataclass(frozen=True)
+class DeathEvent:
+    creature: CreatureID
 
 
 @dataclass(frozen=True)
@@ -45,4 +51,4 @@ class TextEvent:
     text: str
 
 
-GameEvent = RollEvent | CheckEvent | DamageEvent | DownEvent | TextEvent
+GameEvent = RollEvent | CheckEvent | DamageEvent | DownEvent | DeathEvent | TextEvent

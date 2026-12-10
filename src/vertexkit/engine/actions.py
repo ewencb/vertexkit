@@ -3,6 +3,7 @@ from vertexkit.engine.dice import Dice, Die
 from vertexkit.engine.events import (
     CheckEvent,
     DamageEvent,
+    DeathEvent,
     DownEvent,
     GameEvent,
     RollEvent,
@@ -17,6 +18,9 @@ class AttackAction:
     def execute(
         self, attacker: Creature, target: Creature, dice: Dice
     ) -> list[GameEvent]:
+        was_down = target.is_down
+        if target.is_dead:
+            raise ValueError(f"Can't attack creature {target.id.value}: it's dead")
         check = self._roll_to_hit(attacker, target, dice)
         if not check.success:
             return [check]
@@ -28,10 +32,12 @@ class AttackAction:
         events: list[GameEvent] = [
             check,
             damage,
-            DamageEvent(target.name, amount, target.health.current_hp),
+            DamageEvent(target.id, amount, target.health.current_hp),
         ]
-        if target.is_down:
-            events.append(DownEvent(target.name))
+        if target.is_dead:
+            events.append(DeathEvent(target.id))
+        if target.is_down and not was_down:
+            events.append(DownEvent(target.id))
         return events
 
     def _roll_to_hit(
@@ -42,7 +48,7 @@ class AttackAction:
         crit = d20.value == 20
         hit = crit or (d20.value != 1 and total(parts) >= target.ac)
         return CheckEvent(
-            actor=attacker.name,
+            actor=attacker.id,
             label=f"{self.attack.name} attack",
             parts=parts,
             target_number=target.ac,
@@ -56,4 +62,4 @@ class AttackAction:
             roll_part(dice, count, self.attack.die),
             Part("Damage bonus", self.attack.damage_bonus),
         )
-        return RollEvent(attacker.name, f"{self.attack.name} damage", parts)
+        return RollEvent(attacker.id, f"{self.attack.name} damage", parts)
