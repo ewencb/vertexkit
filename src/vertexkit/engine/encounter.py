@@ -14,7 +14,11 @@ class Encounter:
     def creatures(self) -> Mapping[CreatureID, Creature]:
         return MappingProxyType(self._creatures)
 
-    def add(self, name: str, stats: FixedStats) -> Creature:
-        creature = Creature(CreatureID(next(self._ids)), name=name, stats=stats)
+    def add(
+        self, name: str, stats: FixedStats, *, current_hp: int | None = None
+    ) -> Creature:
+        creature = Creature(
+            CreatureID(next(self._ids)), name=name, stats=stats, current_hp=current_hp
+        )
         self._creatures[creature.id] = creature
         return creature
