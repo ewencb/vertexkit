@@ -7,7 +7,7 @@ from vertexkit.engine.creature import CreatureID, FixedStats
 STATS = FixedStats(max_hp=7, ac=12, initiative_bonus=2, attacks=(DAGGER,))
 
 
-class Testcombat:
+class TestCombat:
     def test_creature_can_be_added(self):
         combat = Combat()
         goblin = combat.add("Goblin", STATS)
