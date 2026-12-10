@@ -49,11 +49,12 @@ class Creature:
         name: str,
         stats: FixedStats,
         current_hp: int | None = None,
+        dead: bool = False,
     ) -> None:
         self.id = id
         self.name = name
         self.stats = stats
-        self.health = Health(stats.max_hp, current_hp=current_hp)
+        self.health = Health(stats.max_hp, current_hp=current_hp, dead=dead)
 
     @property
     def ac(self) -> int:
@@ -62,6 +63,10 @@ class Creature:
     @property
     def is_down(self) -> bool:
         return self.health.is_down
+
+    @property
+    def is_dead(self) -> bool:
+        return self.health.is_dead
 
     def take_damage(self, amount: int) -> None:
         self.health.take_damage(amount)

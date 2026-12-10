@@ -65,3 +65,8 @@ class TestHealth:
         goblin = make_goblin(1)
         goblin.take_damage(7)
         assert goblin.is_down
+
+    def test_can_start_dead(self):
+        goblin = make_goblin(dead=True)
+        assert goblin.is_dead
+        assert goblin.health.current_hp == 0
