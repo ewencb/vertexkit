@@ -77,12 +77,21 @@ class TestAttackAction:
         assert not has(events, DownEvent)
         assert not has(events, DeathEvent)
 
-    def massive_damage_emits_death_event(self):
+    def test_massive_damage_emits_death_event(self):
         attacker = make_goblin(1)
         target = make_goblin(2, current_hp=0)
         dice = LoadedDice(20, 4, 4)  # 20 + 4 = 24 crit hits; 4 + 4 + 2 = 10 damage
         events = AttackAction(DAGGER).execute(attacker, target, dice)
         assert has(events, DeathEvent)
+
+    def test_massive_damage_from_above_zero_emits_down_then_death(self):
+        attacker = make_goblin(1)
+        target = make_goblin(2, current_hp=3)
+        dice = LoadedDice(
+            20, 4, 4
+        )  # crit: 4 + 4 + 2 = 10; 3 to reach 0, 7 left = max HP
+        events = AttackAction(DAGGER).execute(attacker, target, dice)
+        assert events[-2:] == [DownEvent(target.id), DeathEvent(target.id)]
 
     def test_check_records_critical(self):
         attacker = make_goblin(1)

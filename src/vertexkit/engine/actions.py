@@ -34,10 +34,10 @@ class AttackAction:
             damage,
             DamageEvent(target.id, amount, target.health.current_hp),
         ]
-        if target.is_dead:
-            events.append(DeathEvent(target.id))
         if target.is_down and not was_down:
             events.append(DownEvent(target.id))
+        if target.is_dead:
+            events.append(DeathEvent(target.id))
         return events
 
     def _roll_to_hit(
