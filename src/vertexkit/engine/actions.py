@@ -1,5 +1,6 @@
 from vertexkit.engine.creature import Attack, Creature
 from vertexkit.engine.dice import Dice, Die
+from vertexkit.engine.errors import InvalidActionError
 from vertexkit.engine.events import (
     CheckEvent,
     DamageEvent,
@@ -18,9 +19,19 @@ class AttackAction:
     def execute(
         self, attacker: Creature, target: Creature, dice: Dice
     ) -> list[GameEvent]:
-        was_down = target.is_down
+        if attacker.is_dead:
+            raise InvalidActionError(
+                f"Creature {attacker.id.value} can't attack: it's dead"
+            )
+        if attacker.is_down:
+            raise InvalidActionError(
+                f"Creature {attacker.id.value} can't attack: it's down"
+            )
         if target.is_dead:
-            raise ValueError(f"Can't attack creature {target.id.value}: it's dead")
+            raise InvalidActionError(
+                f"Can't attack creature {target.id.value}: it's dead"
+            )
+        was_down = target.is_down
         check = self._roll_to_hit(attacker, target, dice)
         if not check.success:
             return [check]
