@@ -14,18 +14,18 @@ from vertexkit.engine.dice import Die
 
 class TestStartingState:
     def test_defaults_to_max_hp(self):
-        goblin = make_goblin()
+        goblin = make_goblin(1)
         assert goblin.health.current_hp == 7
 
     def test_has_a_name(self):
-        assert make_goblin().name == "Goblin"
+        assert make_goblin(1).name == "Goblin"
 
     def test_ac_comes_from_stats(self):
-        assert make_goblin().ac == 12
+        assert make_goblin(1).ac == 12
 
     def test_creatures_do_not_share_health(self):
-        a = make_goblin()
-        b = make_goblin()
+        a = make_goblin(1)
+        b = make_goblin(2)
         a.take_damage(3)
         assert b.health.current_hp == 7
 
@@ -48,20 +48,20 @@ class TestFixedStats:
 
 class TestHealth:
     def test_take_damage(self):
-        goblin = make_goblin()
+        goblin = make_goblin(1)
         goblin.take_damage(3)
         assert goblin.health.current_hp == 4
 
     def test_can_start_wounded(self):
-        goblin = make_goblin(current_hp=3)
+        goblin = make_goblin(1, current_hp=3)
         assert goblin.health.current_hp == 3
 
     def test_can_heal(self):
-        goblin = make_goblin(current_hp=3)
+        goblin = make_goblin(1, current_hp=3)
         goblin.heal(2)
         assert goblin.health.current_hp == 5
 
     def test_is_down_at_zero_hp(self):
-        goblin = make_goblin()
+        goblin = make_goblin(1)
         goblin.take_damage(7)
         assert goblin.is_down
