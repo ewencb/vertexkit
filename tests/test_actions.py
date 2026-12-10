@@ -87,9 +87,8 @@ class TestAttackAction:
     def test_massive_damage_from_above_zero_emits_down_then_death(self):
         attacker = make_goblin(1)
         target = make_goblin(2, current_hp=3)
-        dice = LoadedDice(
-            20, 4, 4
-        )  # crit: 4 + 4 + 2 = 10; 3 to reach 0, 7 left = max HP
+        # crit: 4 + 4 + 2 = 10; 3 to reach 0, 7 left = max HP
+        dice = LoadedDice(20, 4, 4)
         events = AttackAction(DAGGER).execute(attacker, target, dice)
         assert events[-2:] == [DownEvent(target.id), DeathEvent(target.id)]
 
