@@ -33,10 +33,24 @@ class FixedStats:
             raise ValueError("A creature needs at least one attack")
 
 
+@dataclass(frozen=True)
+class CreatureID:
+    value: int
+
+    def __post_init__(self) -> None:
+        if self.value < 1:
+            raise ValueError(f"Creature id must be positive, got {self.value}")
+
+
 class Creature:
     def __init__(
-        self, name: str, stats: FixedStats, current_hp: int | None = None
+        self,
+        id: CreatureID,
+        name: str,
+        stats: FixedStats,
+        current_hp: int | None = None,
     ) -> None:
+        self.id = id
         self.name = name
         self.stats = stats
         self.health = Health(stats.max_hp, current_hp=current_hp)
