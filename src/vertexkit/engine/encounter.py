@@ -1,14 +1,15 @@
 import itertools
+from collections.abc import Mapping
+from types import MappingProxyType
 
-from vertexkit.engine.creature import Creature, CreatureID, FixedStats
+from vertexkit.engine.creature import Creature, CreatureID
 
 
 class Encounter:
     def __init__(self) -> None:
         self._ids = itertools.count(1)
-        self.creatures: dict[CreatureID, Creature] = {}
+        self._creatures: dict[CreatureID, Creature] = {}
 
-    def add(self, name: str, stats: FixedStats) -> Creature:
-        creature = Creature(CreatureID(next(self._ids)), name=name, stats=stats)
-        self.creatures[creature.id] = creature
-        return creature
+    @property
+    def creatures(self) -> Mapping[CreatureID, Creature]:
+        return MappingProxyType(self._creatures)
