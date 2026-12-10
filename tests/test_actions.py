@@ -1,7 +1,13 @@
 from helpers import DAGGER, LoadedDice, first, has, make_goblin
 
 from vertexkit.engine.actions import AttackAction
-from vertexkit.engine.events import CheckEvent, DownEvent, RollEvent
+from vertexkit.engine.events import (
+    CheckEvent,
+    DamageEvent,
+    DeathEvent,
+    DownEvent,
+    RollEvent,
+)
 
 # Test goblin (from tests/helpers.py)
 # ------------------------------------
@@ -55,12 +61,28 @@ class TestAttackAction:
         assert len(events) == 1
         assert isinstance(events[0], CheckEvent)
 
-    def test_killing_blow_emits_down_event(self):
+    def test_drop_to_zero_emits_down_event(self):
         attacker = make_goblin(1)
         target = make_goblin(2, current_hp=5)
         dice = LoadedDice(19, 3)  # 19 + 4 = 23 hits; 3 + 2 = 5 damage, 5 HP to 0
         events = AttackAction(DAGGER).execute(attacker, target, dice)
         assert has(events, DownEvent)
+        assert not has(events, DeathEvent)
+
+    def test_already_down_emits_no_down_event(self):
+        attacker = make_goblin(1)
+        target = make_goblin(2, current_hp=0)
+        dice = LoadedDice(19, 3)  # 19 + 4 = 23 hits; 3 + 2 = 5 damage, 5 HP to 0
+        events = AttackAction(DAGGER).execute(attacker, target, dice)
+        assert not has(events, DownEvent)
+        assert not has(events, DeathEvent)
+
+    def massive_damage_emits_death_event(self):
+        attacker = make_goblin(1)
+        target = make_goblin(2, current_hp=0)
+        dice = LoadedDice(20, 4, 4)  # 20 + 4 = 24 crit hits; 4 + 4 + 2 = 10 damage
+        events = AttackAction(DAGGER).execute(attacker, target, dice)
+        assert has(events, DeathEvent)
 
     def test_check_records_critical(self):
         attacker = make_goblin(1)
@@ -85,3 +107,10 @@ class TestAttackAction:
         events = AttackAction(DAGGER).execute(attacker, target, dice)
         roll = first(events, RollEvent)
         assert roll.parts[0].faces == (3, 4)
+
+    def test_events_name_attacker_and_target(self):
+        attacker = make_goblin(1)
+        target = make_goblin(2)
+        events = AttackAction(DAGGER).execute(attacker, target, LoadedDice(15, 3))
+        assert first(events, CheckEvent).actor == attacker.id
+        assert first(events, DamageEvent) == DamageEvent(target.id, 5, 2)

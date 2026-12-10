@@ -48,6 +48,7 @@ class Creature:
         id: CreatureID,
         name: str,
         stats: FixedStats,
+        *,
         current_hp: int | None = None,
         dead: bool = False,
     ) -> None:
