@@ -5,7 +5,7 @@ from types import MappingProxyType
 from vertexkit.engine.creature import Creature, CreatureID, FixedStats
 
 
-class Encounter:
+class Combat:
     def __init__(self) -> None:
         self._ids = itertools.count(1)
         self._creatures: dict[CreatureID, Creature] = {}
