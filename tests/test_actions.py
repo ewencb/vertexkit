@@ -1,6 +1,8 @@
+import pytest
 from helpers import DAGGER, LoadedDice, first, has, make_goblin
 
 from vertexkit.engine.actions import AttackAction
+from vertexkit.engine.errors import InvalidActionError
 from vertexkit.engine.events import (
     CheckEvent,
     DamageEvent,
@@ -122,3 +124,21 @@ class TestAttackAction:
         events = AttackAction(DAGGER).execute(attacker, target, LoadedDice(15, 3))
         assert first(events, CheckEvent).actor == attacker.id
         assert first(events, DamageEvent) == DamageEvent(target.id, 5, 2)
+
+    def test_dead_cant_attack(self):
+        attacker = make_goblin(1, dead=True)
+        target = make_goblin(2)
+        with pytest.raises(InvalidActionError, match="can't attack: it's dead"):
+            AttackAction(DAGGER).execute(attacker, target, LoadedDice(15, 3))
+
+    def test_down_cant_attack(self):
+        attacker = make_goblin(1, current_hp=0)
+        target = make_goblin(2)
+        with pytest.raises(InvalidActionError, match="can't attack: it's down"):
+            AttackAction(DAGGER).execute(attacker, target, LoadedDice(15, 3))
+
+    def test_cant_attack_dead(self):
+        attacker = make_goblin(1)
+        target = make_goblin(2, dead=True)
+        with pytest.raises(InvalidActionError, match="Can't attack creature"):
+            AttackAction(DAGGER).execute(attacker, target, LoadedDice())
