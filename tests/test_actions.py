@@ -77,7 +77,7 @@ class TestAttackAction:
         assert not has(events, DownEvent)
         assert not has(events, DeathEvent)
 
-    def massive_damage_emits_death_event(self):
+    def test_massive_damage_emits_death_event(self):
         attacker = make_goblin(1)
         target = make_goblin(2, current_hp=0)
         dice = LoadedDice(20, 4, 4)  # 20 + 4 = 24 crit hits; 4 + 4 + 2 = 10 damage
