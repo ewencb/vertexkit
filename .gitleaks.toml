@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vendored Open5e SRD data: record keys, not secrets"
+paths = ['''^data/open5e/''']
