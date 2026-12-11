@@ -5,7 +5,9 @@ description = "A d20 rules engine built on the SRD"
 readme = "README.md"
 authors = [{ name = "Christopher Ewen", email = "me@cewen.io" }]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 license = "MIT"
 license-files = ["LICENSE"]
 
