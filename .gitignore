@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .coverage
+
+data/open5e/.srd-2024.partial/
